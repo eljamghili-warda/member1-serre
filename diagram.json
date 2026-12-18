@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "author": "Warda El jamghili",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 9.6, "left": -4.76, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": 19.5, "left": -130.2, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [
+      "dht1:VCC",
+      "esp:3V3",
+      "red",
+      [ "v19.2", "h86.4", "v0", "h0", "v0", "h9.6", "v-124.8", "h0" ]
+    ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v28.8", "h86.4" ] ],
+    [ "esp:18", "dht1:SDA", "green", [ "h19.2", "v115.2", "h-211.2" ] ]
+  ],
+  "dependencies": {}
+}
