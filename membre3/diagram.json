@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "author": "Membre 3 - Actionneurs",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": -20, "left": -290, "attrs": {} },
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": 60, "left": -10, "attrs": {} },
+
+    { "type": "wokwi-resistor", "id": "r1", "top": -20, "left": 40, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "ledVent", "top": -60, "left": 90, "attrs": { "color": "green", "label": "Ventilateur" } },
+
+    { "type": "wokwi-resistor", "id": "r2", "top": -20, "left": 170, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "ledPompe", "top": -60, "left": 220, "attrs": { "color": "blue", "label": "Pompe" } },
+
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 240, "left": 60, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo1", "top": 100, "left": 380, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+
+    [ "esp:VIN", "bb1:tp.1", "red", [] ],
+    [ "esp:GND.1", "bb1:tn.1", "black", [] ],
+
+    [ "esp:D25", "bb1:3t.a", "green", [] ],
+    [ "r1:1", "bb1:3t.b", "green", [] ],
+    [ "r1:2", "bb1:7t.b", "green", [] ],
+    [ "ledVent:A", "bb1:7t.c", "green", [] ],
+    [ "ledVent:C", "bb1:tn.8", "black", [] ],
+
+    [ "esp:D26", "bb1:12t.a", "blue", [] ],
+    [ "r2:1", "bb1:12t.b", "blue", [] ],
+    [ "r2:2", "bb1:16t.b", "blue", [] ],
+    [ "ledPompe:A", "bb1:16t.c", "blue", [] ],
+    [ "ledPompe:C", "bb1:tn.17", "black", [] ],
+
+    [ "esp:D5", "bb1:20t.a", "orange", [] ],
+    [ "relay1:IN", "bb1:20t.b", "orange", [] ],
+    [ "relay1:VCC", "bb1:tp.21", "red", [] ],
+    [ "relay1:GND", "bb1:tn.21", "black", [] ],
+
+    [ "esp:D18", "bb1:25t.a", "yellow", [] ],
+    [ "servo1:PWM", "bb1:25t.b", "yellow", [] ],
+    [ "servo1:V+", "bb1:tp.25", "red", [] ],
+    [ "servo1:GND", "bb1:tn.25", "black", [] ]
+  ],
+  "dependencies": {}
+}
